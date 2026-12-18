@@ -1,6 +1,6 @@
 "use client";
 
-import { Header, Footer } from "@/shared";
+import { Header, Footer, NewYearDecor } from "@/shared";
 
 export default function ErrorsLayout({
   children,
@@ -11,6 +11,8 @@ export default function ErrorsLayout({
   return (
     <div className={`wrapper`}>
       <Header />
+
+      <NewYearDecor />
 
       <main className="main">{children}</main>
 

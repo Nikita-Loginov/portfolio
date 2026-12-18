@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-import { Header, Footer, ImgsBg, LiquidConfigs } from "@/shared";
+import { Header, Footer, ImgsBg, LiquidConfigs, NewYearDecor } from "@/shared";
 import { PageBackground } from "@/widgets/page-background";
 
 export default function WithBackgroundLayout({
@@ -24,6 +24,8 @@ export default function WithBackgroundLayout({
       <Header />
 
       <PageBackground config={liquidConfig} imageConfig={imageConfig} />
+
+      <NewYearDecor />
 
       <main className="main">{children}</main>
 

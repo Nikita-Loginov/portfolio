@@ -1,0 +1,442 @@
+.new-year {
+  --ny-glow-h: 105px;
+  --ny-corner-w: 150px;
+  --ny-corner-h: 195px;
+  --ny-corner-offset: 9px;
+  --ny-corner-blur: 5px;
+  --ny-tree-shadow-y: 8px;
+  --ny-tree-shadow-blur: 9px;
+  --ny-cane-w: 26px;
+  --ny-cane-h: 69px;
+  --ny-cane-bottom: 5px;
+  --ny-cane-shadow-y: 5px;
+  --ny-cane-shadow-blur: 5px;
+  --ny-garland-h: 65px;
+  --ny-wire: 2px;
+  --ny-wire-wide: 6px;
+  --ny-bulb-w: 7px;
+  --ny-bulb-h: 9px;
+  --ny-bulb-cap-w: 4px;
+  --ny-bulb-cap-h: 2px;
+  --ny-bulb-cap-top: -2px;
+  --ny-bulb-glow: 5px;
+  --ny-bulb-glow-far: 11px;
+  --ny-string-h: 11px;
+  --ny-ball-w: 11px;
+  --ny-ball-h: 12px;
+  --ny-ball-cap-w: 5px;
+  --ny-ball-cap-h: 3px;
+  --ny-ball-cap-top: -2px;
+  --ny-ball-glow: 9px;
+  --ny-bow-w: 32px;
+  --ny-bow-h: 20px;
+  --ny-bow-shadow: 3px;
+  --ny-flake-glow: 3px;
+
+  pointer-events: none;
+  user-select: none;
+
+  @media (min-width: $desktop-breakpoint) {
+    --ny-glow-h: #{vw(105)};
+    --ny-corner-w: #{vw(150)};
+    --ny-corner-h: #{vw(195)};
+    --ny-corner-offset: #{vw(9)};
+    --ny-corner-blur: #{vw(5)};
+    --ny-tree-shadow-y: #{vw(8)};
+    --ny-tree-shadow-blur: #{vw(9)};
+    --ny-cane-w: #{vw(26)};
+    --ny-cane-h: #{vw(69)};
+    --ny-cane-bottom: #{vw(5)};
+    --ny-cane-shadow-y: #{vw(5)};
+    --ny-cane-shadow-blur: #{vw(5)};
+    --ny-garland-h: #{vw(65)};
+    --ny-wire: #{vw(2)};
+    --ny-wire-wide: #{vw(6)};
+    --ny-bulb-w: #{vw(7)};
+    --ny-bulb-h: #{vw(9)};
+    --ny-bulb-cap-w: #{vw(4)};
+    --ny-bulb-cap-h: #{vw(2)};
+    --ny-bulb-cap-top: #{vw(-2)};
+    --ny-bulb-glow: #{vw(5)};
+    --ny-bulb-glow-far: #{vw(11)};
+    --ny-string-h: #{vw(11)};
+    --ny-ball-w: #{vw(11)};
+    --ny-ball-h: #{vw(12)};
+    --ny-ball-cap-w: #{vw(5)};
+    --ny-ball-cap-h: #{vw(3)};
+    --ny-ball-cap-top: #{vw(-2)};
+    --ny-ball-glow: #{vw(9)};
+    --ny-bow-w: #{vw(32)};
+    --ny-bow-h: #{vw(20)};
+    --ny-bow-shadow: #{vw(3)};
+    --ny-flake-glow: #{vw(3)};
+  }
+
+  &__back,
+  &__front,
+  &__garland {
+    position: fixed;
+    inset: 0;
+  }
+
+  &__back {
+    z-index: 1;
+  }
+
+  &__front {
+    z-index: 2;
+  }
+
+  &__glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--ny-glow-h);
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(255, 75, 75, 0.18), transparent 46%),
+      radial-gradient(ellipse at 50% 0%, rgba(255, 209, 92, 0.14), transparent 42%),
+      radial-gradient(ellipse at 82% 0%, rgba(62, 224, 143, 0.16), transparent 46%);
+  }
+
+  &__snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  &__flake {
+    --drift: calc(var(--drift-px) * 1px);
+
+    position: absolute;
+    top: -12%;
+    width: calc(var(--flake-size) * 1px);
+    height: calc(var(--flake-size) * 1px);
+    color: #f4fbff;
+    animation: new-year-fall 14s linear infinite;
+    filter: drop-shadow(0 0 var(--ny-flake-glow) rgba(255, 255, 255, 0.65));
+
+    &--dot {
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 var(--ny-flake-glow) rgba(255, 255, 255, 0.85);
+      filter: none;
+    }
+
+    @media (min-width: $desktop-breakpoint) {
+      --drift: calc(var(--drift-px) * 100vw / 1920);
+
+      width: calc(var(--flake-size) * 100vw / 1920);
+      height: calc(var(--flake-size) * 100vw / 1920);
+    }
+  }
+
+  &__corner {
+    position: absolute;
+    bottom: 0;
+    width: var(--ny-corner-w);
+    height: var(--ny-corner-h);
+    display: none;
+
+    :global(.wrapper--home) & {
+      display: block;
+    }
+
+    &--left {
+      left: var(--ny-corner-offset);
+    }
+
+    &--right {
+      right: var(--ny-corner-offset);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 0;
+      height: 70%;
+      background: radial-gradient(circle at 50% 80%, rgba(30, 140, 78, 0.28), transparent 70%);
+      filter: blur(var(--ny-corner-blur));
+    }
+  }
+
+  &__tree {
+    position: absolute;
+    bottom: 0;
+    transform-origin: 50% 100%;
+    animation: new-year-sway 5.2s ease-in-out infinite;
+    filter: drop-shadow(0 var(--ny-tree-shadow-y) var(--ny-tree-shadow-blur) rgba(0, 0, 0, 0.28));
+
+    &--main {
+      width: 100%;
+      left: 0;
+      z-index: 1;
+    }
+
+    &--small {
+      width: 58%;
+      left: -6%;
+      z-index: 0;
+      opacity: 0.95;
+      animation-duration: 6.4s;
+      animation-delay: -1.6s;
+    }
+
+    &--right {
+      width: 88%;
+      left: auto;
+      right: 8%;
+      animation-duration: 5.8s;
+      animation-delay: -2.2s;
+    }
+  }
+
+  &__gifts {
+    position: absolute;
+    z-index: 2;
+    left: 4%;
+    bottom: 0;
+    width: 72%;
+    height: auto;
+  }
+
+  &__cane {
+    position: absolute;
+    z-index: 2;
+    right: 2%;
+    bottom: var(--ny-cane-bottom);
+    width: var(--ny-cane-w);
+    height: var(--ny-cane-h);
+    transform: rotate(12deg);
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 var(--ny-cane-shadow-y) var(--ny-cane-shadow-blur) rgba(0, 0, 0, 0.25));
+  }
+
+  &__garland {
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: auto;
+    z-index: 1001;
+    height: var(--ny-garland-h);
+  }
+
+  &__wire {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    path {
+      stroke-width: var(--ny-wire);
+    }
+
+    path:first-of-type {
+      stroke-width: var(--ny-wire-wide);
+    }
+  }
+
+  &__bulb {
+    position: absolute;
+    width: var(--ny-bulb-w);
+    height: var(--ny-bulb-h);
+    border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+    background:
+      radial-gradient(circle at 35% 30%, #fff 0 1.4px, transparent 2.2px),
+      linear-gradient(180deg, color-mix(in srgb, currentColor 55%, white), currentColor);
+    box-shadow:
+      0 0 var(--ny-bulb-glow) currentColor,
+      0 0 var(--ny-bulb-glow-far) currentColor;
+    transform: translate(-50%, -30%);
+    animation: new-year-twinkle 1.8s ease-in-out infinite;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: var(--ny-bulb-cap-top);
+      left: 50%;
+      width: var(--ny-bulb-cap-w);
+      height: var(--ny-bulb-cap-h);
+      transform: translateX(-50%);
+      border-radius: 1px;
+      background: #dedede;
+    }
+  }
+
+  &__bauble {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: new-year-swing 3.6s ease-in-out infinite;
+  }
+
+  &__bauble-string {
+    width: 1px;
+    height: var(--ny-string-h);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  &__bauble-ball {
+    position: relative;
+    width: var(--ny-ball-w);
+    height: var(--ny-ball-h);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 28%, #fff 0 1.5px, transparent 2.4px),
+      radial-gradient(circle at 34% 32%, rgba(255, 255, 255, 0.75), transparent 46%),
+      currentColor;
+    box-shadow: 0 0 var(--ny-ball-glow) color-mix(in srgb, currentColor 70%, transparent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: var(--ny-ball-cap-top);
+      left: 50%;
+      width: var(--ny-ball-cap-w);
+      height: var(--ny-ball-cap-h);
+      transform: translateX(-50%);
+      border-radius: 1px 1px 0 0;
+      background: #e6c56a;
+    }
+  }
+
+  &__bow {
+    position: absolute;
+    z-index: 3;
+    width: var(--ny-bow-w);
+    height: var(--ny-bow-h);
+    transform: translate(-50%, -42%);
+    filter: drop-shadow(0 var(--ny-bow-shadow) var(--ny-bow-shadow) rgba(0, 0, 0, 0.25));
+  }
+
+  &__star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: new-year-twinkle 2.4s ease-in-out infinite;
+  }
+
+  &__ornament {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: new-year-twinkle 2.1s ease-in-out infinite;
+  }
+
+  @media (max-width: $lg-breakpoint) {
+    --ny-corner-w: 120px;
+    --ny-corner-h: 168px;
+    --ny-cane-w: 26px;
+    --ny-cane-h: 72px;
+
+    &__tree--small {
+      display: none;
+    }
+  }
+
+  @media (max-width: $tablet-breakpoint) {
+    --ny-garland-h: 54px;
+
+    &__bauble,
+    &__bow,
+    &__cane {
+      display: none;
+    }
+
+    --ny-corner-w: 86px;
+    --ny-corner-h: 124px;
+
+    &__gifts {
+      width: 78%;
+    }
+
+    &__bulb:nth-child(even) {
+      display: none;
+    }
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    --ny-corner-w: 72px;
+    --ny-corner-h: 104px;
+
+    &__gifts {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__flake,
+    &__bulb,
+    &__bauble,
+    &__tree,
+    &__star,
+    &__ornament {
+      animation: none;
+    }
+
+    &__flake {
+      top: var(--rest);
+    }
+
+    &__bulb,
+    &__star,
+    &__ornament {
+      opacity: 1;
+    }
+  }
+}
+
+:global(body.open-modal) {
+  .new-year {
+    visibility: hidden;
+  }
+}
+
+@keyframes new-year-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(var(--drift), 115vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes new-year-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: brightness(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes new-year-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes new-year-swing {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-7deg);
+  }
+
+  50% {
+    transform: translateX(-50%) rotate(7deg);
+  }
+}
